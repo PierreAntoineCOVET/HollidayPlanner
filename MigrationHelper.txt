@@ -1,0 +1,27 @@
+#################
+# Add migration #
+#################
+
+Add-Migration <name>> -Context AppDbContext -Project Persistence -StartupProject Api
+
+# Not working due to docker env
+# Done in the Programe.cs IsDevelopment()
+Update-Database -Context AppDbContext -Project Persistance -StartupProject HollidayPlannerAsp
+
+
+
+
+#########################
+# Remove last migration #
+#########################
+
+Remove-Migration -Context AppDbContext -Project Persistance
+
+
+
+
+######################
+# Downgrade database #
+######################
+
+Update-Database -Context ReadDbContext -Project Repositories <version>

@@ -1,0 +1,44 @@
+services:
+  api:
+    image: ${DOCKER_REGISTRY-}api
+    hostname: 'api'
+    build:
+      context: .
+      dockerfile: Api/Dockerfile
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_HTTP_PORTS=8080
+    ports:
+      - 80:8080
+    networks:
+      - holiday-planner
+
+  db:
+    image: postgres:14.19-alpine3.21
+    hostname: 'postgres'
+    restart: always
+    shm_size: 128mb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: holiday_planner
+    networks:
+      - holiday-planner
+
+  adminer:
+    image: adminer:5.4.1-standalone
+    hostname: 'adminer'
+    restart: always
+    ports:
+      - 8080:8080
+    networks:
+      - holiday-planner
+      
+networks:
+  holiday-planner:
+
+volumes:
+  pgdata:
+  

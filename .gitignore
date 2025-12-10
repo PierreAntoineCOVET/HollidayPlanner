@@ -1,0 +1,26 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/.vs/HolidayPlanner/CopilotIndices
+/.vs/HolidayPlanner/DesignTimeBuild
+/.vs/HolidayPlanner/FileContentIndex
+/.vs/HolidayPlanner/v17
+/.vs/HolidayPlanner/v18
+/.vs/ProjectEvaluation
+/Api/bin
+/Api/obj
+/Application/Application/bin
+/Application/Application/obj
+/Application/Application.Tests/bin
+/Application/Application.Tests/obj
+/.vs/HolidayPlanner/config
+/client/.vscode
+/client/obj
+/Domain/bin
+/Domain/obj
+/Infrastructure/bin
+/Infrastructure/obj
+/obj
+/Persistence/bin
+/Persistence/obj
