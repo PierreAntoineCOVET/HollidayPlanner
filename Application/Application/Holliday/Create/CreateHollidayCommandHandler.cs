@@ -10,6 +10,7 @@ namespace Application.Holliday.Create
     {
         public Task<bool> Handle(CreateHollidayCommand request, CancellationToken cancellationToken)
         {
+
             return Task.FromResult(true);
         }
     }

@@ -17,10 +17,10 @@
 /.vs/HolidayPlanner/config
 /client/.vscode
 /client/obj
-/Domain/bin
-/Domain/obj
 /Infrastructure/bin
 /Infrastructure/obj
 /obj
 /Persistence/bin
 /Persistence/obj
+/Domain/Domain/bin
+/Domain/Domain/obj

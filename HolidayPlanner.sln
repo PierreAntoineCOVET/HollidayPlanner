@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.3.11222.16 d18.3
+VisualStudioVersion = 18.3.11222.16
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Api", "Api\Api.csproj", "{CDD13728-64FF-4897-B411-77086C0A5355}"
 EndProject
@@ -15,8 +15,6 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Persistence", "Persistence\
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "Application\Application\Application.csproj", "{FBE8E313-AEB0-4EA2-9063-5A804D984F95}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain.csproj", "{98B31BE5-6125-4176-B622-B533CDB29B36}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution items", "Solution items", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
 	ProjectSection(SolutionItems) = preProject
 		MigrationHelper.txt = MigrationHelper.txt
@@ -25,6 +23,10 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application.Tests", "Application\Application.Tests\Application.Tests.csproj", "{C917F364-D460-47D0-AEE5-745D6BB72C9C}"
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Application", "Application", "{17277D34-BA47-45FB-9FBF-74361C216EFD}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Domain", "Domain", "{D1F6F290-4C8B-4167-85B1-4B0BB8078DA3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "Domain\Domain\Domain.csproj", "{3F78FAB6-7F56-375E-B70C-60883B703675}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -58,14 +60,14 @@ Global
 		{FBE8E313-AEB0-4EA2-9063-5A804D984F95}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FBE8E313-AEB0-4EA2-9063-5A804D984F95}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FBE8E313-AEB0-4EA2-9063-5A804D984F95}.Release|Any CPU.Build.0 = Release|Any CPU
-		{98B31BE5-6125-4176-B622-B533CDB29B36}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{98B31BE5-6125-4176-B622-B533CDB29B36}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{98B31BE5-6125-4176-B622-B533CDB29B36}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{98B31BE5-6125-4176-B622-B533CDB29B36}.Release|Any CPU.Build.0 = Release|Any CPU
 		{C917F364-D460-47D0-AEE5-745D6BB72C9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{C917F364-D460-47D0-AEE5-745D6BB72C9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{C917F364-D460-47D0-AEE5-745D6BB72C9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{C917F364-D460-47D0-AEE5-745D6BB72C9C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3F78FAB6-7F56-375E-B70C-60883B703675}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3F78FAB6-7F56-375E-B70C-60883B703675}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3F78FAB6-7F56-375E-B70C-60883B703675}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3F78FAB6-7F56-375E-B70C-60883B703675}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -73,6 +75,7 @@ Global
 	GlobalSection(NestedProjects) = preSolution
 		{FBE8E313-AEB0-4EA2-9063-5A804D984F95} = {17277D34-BA47-45FB-9FBF-74361C216EFD}
 		{C917F364-D460-47D0-AEE5-745D6BB72C9C} = {17277D34-BA47-45FB-9FBF-74361C216EFD}
+		{3F78FAB6-7F56-375E-B70C-60883B703675} = {D1F6F290-4C8B-4167-85B1-4B0BB8078DA3}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {B945C996-E432-4073-9790-AA040D283168}
