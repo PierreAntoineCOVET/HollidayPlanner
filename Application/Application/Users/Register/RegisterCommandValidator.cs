@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace Application.User.Register
+namespace Application.Users.Register
 {
     public class RegisterCommandValidator : CommonUserValidation<RegisterCommand>
     {

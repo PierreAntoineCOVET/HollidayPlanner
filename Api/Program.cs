@@ -1,8 +1,9 @@
 using Application.Configuration;
 using Infrastructure.Middleware;
 using Infrastructure.Startup;
-using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Persistance;
 
 namespace Api
@@ -17,21 +18,12 @@ namespace Api
 
             builder.Services.AddOpenApi();
 
-            builder.Services.AddIdentityCore<IdentityUser>()
-                .AddRoles<IdentityRole>()
-                .AddEntityFrameworkStores<AppDbContext>();
-
-            builder.Services.Configure<IdentityOptions>(options =>
-            {
-                options.Password.RequireDigit = true;
-                options.Password.RequireLowercase = true;
-                options.Password.RequireNonAlphanumeric = true;
-                options.Password.RequireUppercase = true;
-                options.Password.RequiredLength = 8;
-                options.Password.RequiredUniqueChars = 4;
-            });
+            builder.Services.AddAuthorization();
+            builder.Services.AddJwtConfiguration(builder.Configuration);
 
             builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(builder.Configuration.GetConnectionString("PgSql")));
+
+            builder.Services.AddIdentityConfiguration();
 
             builder.Services.AddMediatR();
 

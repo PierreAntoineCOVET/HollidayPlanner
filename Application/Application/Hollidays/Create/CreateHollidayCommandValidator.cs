@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.Holliday.Create
+namespace Application.Hollidays.Create
 {
     public class CreateHollidayCommandValidator: AbstractValidator<CreateHollidayCommand>
     {

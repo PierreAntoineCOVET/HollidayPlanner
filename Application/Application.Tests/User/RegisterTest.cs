@@ -1,8 +1,4 @@
-﻿using Application.User.Login;
-using Application.User.Register;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Application.Users.Register;
 
 namespace Application.Tests.User
 {

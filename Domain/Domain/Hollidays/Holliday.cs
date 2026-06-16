@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Domain.Holliday
+﻿
+namespace Domain.Hollidays
 {
     public class Holliday
     {

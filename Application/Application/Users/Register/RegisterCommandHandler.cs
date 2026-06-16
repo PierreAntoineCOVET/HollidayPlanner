@@ -1,25 +1,24 @@
-﻿using Application.User.Login;
+﻿using Domain.Authorizations;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Application.User.Register
+namespace Application.Users.Register
 {
     public class RegisterCommandHandler : IRequestHandler<RegisterCommand, RegisterCommandResponse>
     {
-        private readonly UserManager<IdentityUser> UserManager;
+        private readonly UserManager<User> UserManager;
 
-        public RegisterCommandHandler(UserManager<IdentityUser> userManager)
+        public RegisterCommandHandler(UserManager<User> userManager)
         {
             UserManager = userManager;
         }
 
         public async Task<RegisterCommandResponse> Handle(RegisterCommand request, CancellationToken cancellationToken)
         {
-            var user = new IdentityUser(request.UserName!);
+            var user = new User();
             user.Email = request.Email;
+            user.UserName = request.Email;
+            user.DisplayName = request.UserName;
 
             var result = await UserManager.CreateAsync(user, request.Password!);
 
@@ -28,6 +27,8 @@ namespace Application.User.Register
                 var failedResponse = new RegisterCommandResponse(false, string.Join(", ", result.Errors.Select(e => e.Description)));
                 return failedResponse;
             }
+
+            await UserManager.AddToRoleAsync(user, Role.User);
 
             var response = new RegisterCommandResponse(true, null);
             return response;

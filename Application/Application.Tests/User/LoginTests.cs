@@ -1,5 +1,5 @@
-﻿using Application.User.Login;
-using Application.User.Register;
+﻿using Application.Users.Login;
+using Application.Users.Register;
 using FluentValidation;
 using System;
 using System.Collections.Generic;

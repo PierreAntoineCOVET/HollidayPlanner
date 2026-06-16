@@ -1,11 +1,32 @@
 @Api_HostAddress = http://localhost/api
 
-POST {{Api_HostAddress}}/user/login
+
+GET {{Api_HostAddress}}/users
+Content-Type: application/json
+
+###
+
+GET {{Api_HostAddress}}/users/session?email=pacovet@gmail.com&password=T3st$678
+Content-Type: application/json
+
+###
+
+# user "pacovet@gmail.com" is added by secret file
+# with password "T3st$678"
+
+PUT {{Api_HostAddress}}/users
 Content-Type: application/json
 
 {
-  "Email": "pacovet@gmail.com",
-  "Password": "plop"
+  "UserName": "LeRak",
+  "Email": "pacovet2@gmail.com",
+  "Password": "T3st$678"
 }
+
+###
+
+DELETE {{Api_HostAddress}}/users
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJiYXJiZXVmLmZyIiwiaXNzIjoiYmFyYmV1Zi5mciIsImV4cCI6MTc4MTY0NjUzNiwic3ViIjoiOWUxYTM2ZTktYjBiZS00Y2NhLTlkZGYtYTEwYjA0ZmJhNTQ5IiwiZW1haWwiOiJwYWNvdmV0QGdtYWlsLmNvbSIsImh0dHA6Ly9zY2hlbWFzLm1pY3Jvc29mdC5jb20vd3MvMjAwOC8wNi9pZGVudGl0eS9jbGFpbXMvcm9sZSI6IkFkbWluaXN0cmF0b3IiLCJpYXQiOjE3ODE2NDQ3MzYsIm5iZiI6MTc4MTY0NDczNn0.s6A2RIFqw-LInyrV-hPZMhRFPPXadqbvFpKu7VAuKho
 
 ###

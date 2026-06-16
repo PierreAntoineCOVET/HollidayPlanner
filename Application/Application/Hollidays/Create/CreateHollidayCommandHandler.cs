@@ -1,10 +1,6 @@
-﻿using Application.User.Register;
-using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using MediatR;
 
-namespace Application.Holliday.Create
+namespace Application.Hollidays.Create
 {
     public class CreateHollidayCommandHandler : IRequestHandler<CreateHollidayCommand, bool>
     {

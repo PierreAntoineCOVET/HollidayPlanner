@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.User.Register
+namespace Application.Users.Register
 {
     public record RegisterCommandResponse(bool Success, string? ErrorMessage);
 }

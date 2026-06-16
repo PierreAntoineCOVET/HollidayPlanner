@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Domain.Authorization
+namespace Domain.Authorizations
 {
     public static class Role
     {

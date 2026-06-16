@@ -1,21 +1,21 @@
 ﻿using Application.Configuration;
+using Domain.Authorizations;
 using MediatR;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
 using System.Text;
 
-namespace Application.User.Login
+namespace Application.Users.Login
 {
     public class LoginQueryHandler : IRequestHandler<LoginQuery, string?>
     {
-        private readonly UserManager<IdentityUser> UserManager;
+        private readonly UserManager<User> UserManager;
         private readonly IOptions<JwtOption> JwtOption;
 
-        public LoginQueryHandler(UserManager<IdentityUser> userManager, IOptions<JwtOption> jwtOption)
+        public LoginQueryHandler(UserManager<User> userManager, IOptions<JwtOption> jwtOption)
         {
             UserManager = userManager;
             JwtOption = jwtOption;

@@ -1,12 +1,11 @@
 ﻿using Application.Configuration;
-using Domain.Authorization;
+using Domain.Authorizations;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Persistance;
-using System.Linq;
 
 namespace Infrastructure.Startup
 {
@@ -32,28 +31,29 @@ namespace Infrastructure.Startup
                 {
                     await SeedRoles(scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>());
 
-                    await SeedUsers(scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>(), configuration);
+                    await SeedUsers(scope.ServiceProvider.GetRequiredService<UserManager<User>>(), configuration);
 
                     await transaction.CommitAsync();
                 }
             }
         }
 
-        private static async Task SeedUsers(UserManager<IdentityUser> userManager, IConfiguration configuration)
+        private static async Task SeedUsers(UserManager<User> userManager, IConfiguration configuration)
         {
             var defaultUsers = configuration.GetSection(SeededUserOption.Key).Get<SeededUserOption[]>();
 
-            if (defaultUsers is null)
+            if (defaultUsers is null
+                || defaultUsers.Length == 0)
             {
                 return;
             }
 
             var existingUsers = await userManager.Users
-                .Select(user => user.UserName)
+                .Select(user => user.Email)
                 .ToListAsync();
 
             var missingUsers = defaultUsers
-                .Select(user => user.UserName)
+                .Select(user => user.Email)
                 .Except(existingUsers)
                 .ToList();
 
@@ -66,8 +66,10 @@ namespace Infrastructure.Startup
                     throw new Exception($"Cannot find user {missingUser} in the list of seeded users.");
                 }
 
-                var user = new IdentityUser(seededUser.UserName);
+                var user = new User();
                 user.Email = seededUser.Email;
+                user.UserName = seededUser.Email;
+                user.DisplayName = seededUser.UserName;
 
                 var result = await userManager.CreateAsync(user, seededUser.Password);
 
