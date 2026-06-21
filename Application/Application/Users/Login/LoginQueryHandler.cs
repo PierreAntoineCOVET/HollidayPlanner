@@ -37,6 +37,7 @@ namespace Application.Users.Login
             [
                 new Claim(JwtRegisteredClaimNames.Sub, user.Id),
                 new Claim(JwtRegisteredClaimNames.Email, user.Email!),
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()),
                 ..roles.Select(role => new Claim(ClaimTypes.Role, role))
             ];
 
