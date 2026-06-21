@@ -38,22 +38,51 @@ namespace Api.Controllers
             }
         }
 
-        [HttpDelete]
+        [HttpDelete("{email}")]
         [Authorize]
-        public async Task<IActionResult> Delete()
+        public async Task<IActionResult> DeleteOne(string email)
         {
             var user = await UserManager.GetUserAsync(User);
 
-            if(user is null)
+            if (user is null)
             {
                 return Unauthorized();
             }
 
             var roles = await UserManager.GetRolesAsync(user);
 
-            var deleteCommand = roles.Contains(Role.Administrator)
-                ? new DeleteCommand(null)
-                : new DeleteCommand(user.UserName);
+            if (!roles.Contains(Role.Administrator) 
+                && !(user.Email == email))
+            {
+                return Unauthorized();
+            }
+
+            var deleteCommand = new DeleteCommand(user.UserName);
+            var registrationResponse = await Mediator.Send(deleteCommand);
+
+            if (registrationResponse)
+            {
+                return NoContent();
+            }
+            else
+            {
+                return BadRequest();
+            }
+        }
+
+        [HttpDelete]
+        [Authorize(Roles = Role.Administrator)]
+        public async Task<IActionResult> DeleteAll()
+        {
+            var user = await UserManager.GetUserAsync(User);
+
+            if (user is null)
+            {
+                return Unauthorized();
+            }
+
+            var deleteCommand = new DeleteCommand(null);
+
             var registrationResponse = await Mediator.Send(deleteCommand);
 
             if (registrationResponse)
@@ -79,22 +108,12 @@ namespace Api.Controllers
             return Ok(new { AccessToken = token });
         }
 
-        [HttpGet()]
+        [HttpGet]
         public async Task<IActionResult> List()
         {
             var users = await Mediator.Send(new ListUsersQuery());
 
             return Ok(users);
         }
-
-        //[HttpPost("session")]
-        //public async Task<IActionResult> Refresh()
-        //{
-        //}
-
-        //[HttpDelete("session")]
-        //public async Task<IActionResult> LogOut()
-        //{
-        //}
     }
 }

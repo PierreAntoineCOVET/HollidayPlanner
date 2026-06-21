@@ -59,7 +59,7 @@ namespace Infrastructure.Startup
 
             foreach (var missingUser in missingUsers)
             {
-                var seededUser = defaultUsers.SingleOrDefault(user => user.UserName == missingUser);
+                var seededUser = defaultUsers.SingleOrDefault(user => user.Email == missingUser);
 
                 if (seededUser is null)
                 {
