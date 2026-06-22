@@ -32,7 +32,7 @@ namespace Application.Users.Register
 
             RuleFor(query => query.Email)
                 .NotEmpty().WithMessage(MissingEmail)
-                .Matches(EmailValidation).WithMessage(InvalidEmail);
+                .EmailAddress().WithMessage(InvalidEmail);
 
             RuleFor(query => query.Password)
                 .NotEmpty().WithMessage(MissingPassword)
@@ -41,7 +41,7 @@ namespace Application.Users.Register
                 .Matches(HasUpperCaseRegex).WithMessage(MissingUpperCase)
                 .Matches(HasNonAlpha).WithMessage(MissingNonAlpha)
                 .MinimumLength(8).WithMessage(MissingMinLength)
-                .Must(value => value != null && value.Distinct().Count() > 4).WithMessage(MissingUnique);
+                .Must(value => value != null && value.Distinct().Count() >= 4).WithMessage(MissingUnique);
         }
     }
 }

@@ -5,7 +5,7 @@ using System.Reflection;
 
 namespace Infrastructure.Startup
 {
-    public static class MediatrExtentions
+    public static class MediatrExtensions
     {
         public static void AddMediatR(this IServiceCollection services)
         {

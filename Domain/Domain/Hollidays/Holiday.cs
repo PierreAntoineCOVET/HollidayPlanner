@@ -1,7 +1,7 @@
 ﻿
-namespace Domain.Hollidays
+namespace Domain.Holiday
 {
-    public class Holliday
+    public class Holiday
     {
         private readonly string _name;
         private readonly int _nbOfParticipant;
@@ -9,7 +9,7 @@ namespace Domain.Hollidays
         private readonly DateTimeOffset _endDate;
         private readonly Guid _creatorId;
 
-        public Holliday(string name, int nbOfParticipant, DateTimeOffset startDate, DateTimeOffset endDate, Guid creatorId)
+        public Holiday(string name, int nbOfParticipant, DateTimeOffset startDate, DateTimeOffset endDate, Guid creatorId)
         {
             _name = name;
             _nbOfParticipant = nbOfParticipant;

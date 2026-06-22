@@ -12,7 +12,7 @@ namespace Application.Users.Login
         {
             RuleFor(query => query.Email)
                 .NotEmpty().WithMessage(MissingEmail)
-                .Matches(EmailValidation).WithMessage(InvalidEmail);
+                .EmailAddress().WithMessage(InvalidEmail);
 
             RuleFor(query => query.Password)
                 .NotEmpty().WithMessage(MissingPassword);

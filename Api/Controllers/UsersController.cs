@@ -57,7 +57,7 @@ namespace Api.Controllers
                 return Unauthorized();
             }
 
-            var deleteCommand = new DeleteCommand(user.UserName);
+            var deleteCommand = new DeleteCommand(email);
             var registrationResponse = await Mediator.Send(deleteCommand);
 
             if (registrationResponse)
@@ -109,6 +109,7 @@ namespace Api.Controllers
         }
 
         [HttpGet]
+        [Authorize]
         public async Task<IActionResult> List()
         {
             var users = await Mediator.Send(new ListUsersQuery());

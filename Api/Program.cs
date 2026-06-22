@@ -4,7 +4,7 @@ using Infrastructure.Startup;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using Persistance;
+using Persistence;
 
 namespace Api
 {
@@ -27,9 +27,6 @@ namespace Api
 
             builder.Services.AddMediatR();
 
-            builder.Services.Configure<JwtOption>(
-                builder.Configuration.GetSection(JwtOption.Key));
-
             builder.Services.AddTransient<ExceptionMiddleware>();
 
             var app = builder.Build();
@@ -43,9 +40,10 @@ namespace Api
                 await app.SeedDb();
             }
 
-            app.UseAuthorization();
-
             app.UseMiddleware<ExceptionMiddleware>();
+
+            app.UseAuthentication();
+            app.UseAuthorization();
 
             app.MapControllers();
 

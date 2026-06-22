@@ -30,7 +30,13 @@ namespace Application.Users.Delete
             else
             {
                 var user = await UserManager.FindByEmailAsync(request.Email);
-                var deleteResult = await UserManager.DeleteAsync(user!);
+
+                if (user == null)
+                {
+                    return false;
+                }
+
+                var deleteResult = await UserManager.DeleteAsync(user);
 
                 return deleteResult.Succeeded;
             }

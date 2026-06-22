@@ -8,9 +8,11 @@ namespace Infrastructure.Middleware
 {
     public class ExceptionMiddleware: IMiddleware
     {
-        public ExceptionMiddleware()
+        private readonly ILogger Logger;
+
+        public ExceptionMiddleware(ILogger logger)
         {
-            
+            Logger = logger;
         }
 
         public async Task InvokeAsync(HttpContext context, RequestDelegate next)
@@ -19,13 +21,17 @@ namespace Infrastructure.Middleware
             {
                 await next(context);
             }
-            catch (ValidationException ex)
+            catch (ValidationException vex)
             {
                 context.Response.StatusCode = (int)HttpStatusCode.BadRequest;
 
-                await context.Response.WriteAsJsonAsync(ex.Errors.Select(error => error.ErrorMessage));
-                
+                await context.Response.WriteAsJsonAsync(vex.Errors.Select(error => error.ErrorMessage));
+
                 return;
+            }
+            catch (Exception ex)
+            {
+                Logger.LogError(ex, "An unexpected error occurred.");
             }
         }
     }

@@ -1,7 +1,7 @@
 ﻿using Domain.Authorizations;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
-using Persistance;
+using Persistence;
 
 namespace Infrastructure.Startup
 {

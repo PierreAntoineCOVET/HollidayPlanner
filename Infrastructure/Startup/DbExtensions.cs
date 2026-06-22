@@ -5,11 +5,11 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Persistance;
+using Persistence;
 
 namespace Infrastructure.Startup
 {
-    public static class DbExtentions
+    public static class DbExtensions
     {
         public static async Task ApplyMigrations(this IApplicationBuilder applicationBuilder)
         {

@@ -4,9 +4,9 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.Hollidays.Create
+namespace Application.Holiday.Create
 {
-    public class CreateHollidayCommandValidator: AbstractValidator<CreateHollidayCommand>
+    public class CreateHolidayCommandValidator: AbstractValidator<CreateHolidayCommand>
     {
         public const string MissingName = "Name is mandatory";
         public const string MissingNbParticipant = "Number of participants is mandatory";
@@ -14,17 +14,17 @@ namespace Application.Hollidays.Create
         public const string MissingStartDate = "Start date is mandatory";
         public const string InvalidStartDate = "Start date must be in the future";
         public const string MissingEndDate = "End date is mandatory";
-        public const string InvalidEndDate = "End date must be greather that start date";
+        public const string InvalidEndDate = "End date must be greather than start date";
         public const string MissingCreatorId = "Creator id is mandatory";
 
-        public CreateHollidayCommandValidator()
+        public CreateHolidayCommandValidator()
         {
             RuleFor(query => query.Name)
                 .NotEmpty().WithMessage(MissingName);
 
             RuleFor(query => query.NbOfParticipant)
                 .NotEmpty().WithMessage(MissingNbParticipant)
-                .Must(nbOfParticipant => 2 <= nbOfParticipant && nbOfParticipant < 100).WithMessage(InvalidNbParticipant);
+                .Must(nbOfParticipant => 2 <= nbOfParticipant && nbOfParticipant <= 100).WithMessage(InvalidNbParticipant);
 
             RuleFor(query => query.StartDate)
                 .NotEmpty().WithMessage(MissingStartDate)

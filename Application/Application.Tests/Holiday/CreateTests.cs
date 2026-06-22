@@ -1,16 +1,16 @@
-﻿using Application.Hollidays.Create;
+﻿using Application.Holiday.Create;
 
-namespace Application.Tests.Holliday
+namespace Application.Tests.Holiday
 {
     public class CreateTests
     {
         private static readonly Guid NewGuid = Guid.NewGuid();
 
         [Theory]
-        [InlineData(null, 2, 1, true, CreateHollidayCommandValidator.MissingName)]
-        [InlineData("name", null, 1, true, CreateHollidayCommandValidator.MissingNbParticipant)]
-        [InlineData("name", 2, null, true, $"{CreateHollidayCommandValidator.MissingStartDate};{CreateHollidayCommandValidator.MissingEndDate}")]
-        [InlineData("name", 2, 1, false, CreateHollidayCommandValidator.MissingCreatorId)]
+        [InlineData(null, 2, 1, true, CreateHolidayCommandValidator.MissingName)]
+        [InlineData("name", null, 1, true, CreateHolidayCommandValidator.MissingNbParticipant)]
+        [InlineData("name", 2, null, true, $"{CreateHolidayCommandValidator.MissingStartDate};{CreateHolidayCommandValidator.MissingEndDate}")]
+        [InlineData("name", 2, 1, false, CreateHolidayCommandValidator.MissingCreatorId)]
         public async Task Validation_ShouldReturnError(string? name, int? nbOfParticipant, int? dateTimeOffsetMonth, bool addCreator, string errorMessage)
         {
             var startDate = dateTimeOffsetMonth.HasValue 
@@ -23,10 +23,10 @@ namespace Application.Tests.Holliday
                 ? (Guid?)NewGuid
                 : null;
 
-            var createHollidayCommand = new CreateHollidayCommand(name, nbOfParticipant, startDate, endDate, creatorId);
-            var validator = new CreateHollidayCommandValidator();
+            var createHolidayCommand = new CreateHolidayCommand(name, nbOfParticipant, startDate, endDate, creatorId);
+            var validator = new CreateHolidayCommandValidator();
 
-            var result = await validator.ValidateAsync(createHollidayCommand);
+            var result = await validator.ValidateAsync(createHolidayCommand);
 
             Assert.NotEmpty(result.Errors);
             var expectedErrors = errorMessage.Split(';');
@@ -46,13 +46,13 @@ namespace Application.Tests.Holliday
             var startDate = DateTimeOffset.Now.AddDays(1);
             var endDate = startDate.AddMonths(1);
 
-            var createHollidayCommand = new CreateHollidayCommand("name", nbOfParticipant, startDate, endDate, NewGuid);
-            var validator = new CreateHollidayCommandValidator();
+            var createHolidayCommand = new CreateHolidayCommand("name", nbOfParticipant, startDate, endDate, NewGuid);
+            var validator = new CreateHolidayCommandValidator();
 
-            var result = await validator.ValidateAsync(createHollidayCommand);
+            var result = await validator.ValidateAsync(createHolidayCommand);
 
             Assert.NotEmpty(result.Errors);
-            Assert.Equal(CreateHollidayCommandValidator.InvalidNbParticipant, string.Join(',', result.Errors));
+            Assert.Equal(CreateHolidayCommandValidator.InvalidNbParticipant, string.Join(',', result.Errors));
         }
 
         [Fact]
@@ -61,13 +61,13 @@ namespace Application.Tests.Holliday
             var startDate = DateTimeOffset.Now;
             var endDate = startDate.AddMonths(1);
 
-            var createHollidayCommand = new CreateHollidayCommand("name", 3, startDate, endDate, NewGuid);
-            var validator = new CreateHollidayCommandValidator();
+            var createHolidayCommand = new CreateHolidayCommand("name", 3, startDate, endDate, NewGuid);
+            var validator = new CreateHolidayCommandValidator();
 
-            var result = await validator.ValidateAsync(createHollidayCommand);
+            var result = await validator.ValidateAsync(createHolidayCommand);
 
             Assert.NotEmpty(result.Errors);
-            Assert.Equal(CreateHollidayCommandValidator.InvalidStartDate, string.Join(',', result.Errors));
+            Assert.Equal(CreateHolidayCommandValidator.InvalidStartDate, string.Join(',', result.Errors));
         }
 
         [Fact]
@@ -76,13 +76,13 @@ namespace Application.Tests.Holliday
             var startDate = DateTimeOffset.Now.AddDays(1);
             var endDate = startDate.AddMonths(-1);
 
-            var createHollidayCommand = new CreateHollidayCommand("name", 3, startDate, endDate, NewGuid);
-            var validator = new CreateHollidayCommandValidator();
+            var createHolidayCommand = new CreateHolidayCommand("name", 3, startDate, endDate, NewGuid);
+            var validator = new CreateHolidayCommandValidator();
 
-            var result = await validator.ValidateAsync(createHollidayCommand);
+            var result = await validator.ValidateAsync(createHolidayCommand);
 
             Assert.NotEmpty(result.Errors);
-            Assert.Equal(CreateHollidayCommandValidator.InvalidEndDate, string.Join(',', result.Errors));
+            Assert.Equal(CreateHolidayCommandValidator.InvalidEndDate, string.Join(',', result.Errors));
         }
     }
 }

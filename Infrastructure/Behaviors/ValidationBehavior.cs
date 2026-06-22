@@ -14,7 +14,7 @@ namespace Infrastructure.Behaviors
 
         public ValidationBehavior(IEnumerable<IValidator<TRequest>> validators) => _validators = validators;
 
-        public Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
+        public async Task<TResponse> Handle(TRequest request, RequestHandlerDelegate<TResponse> next, CancellationToken cancellationToken)
         {
             var context = new ValidationContext<TRequest>(request);
 
@@ -22,9 +22,9 @@ namespace Infrastructure.Behaviors
                 .Select(v => v.ValidateAsync(context))
                 .ToList();
 
-            var errorResults = Task.WhenAll(errorsTasks);
+            var errorResults = await Task.WhenAll(errorsTasks);
 
-            var errors = errorResults.Result
+            var errors = errorResults
                 .SelectMany(validationResult => validationResult.Errors)
                 .Where(error => error != null)
                 .ToList();
@@ -34,7 +34,7 @@ namespace Infrastructure.Behaviors
                 throw new ValidationException(errors);
             }
 
-            return next();
+            return await next();
         }
     }
 }
