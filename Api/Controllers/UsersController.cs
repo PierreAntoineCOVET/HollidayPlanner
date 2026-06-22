@@ -16,11 +16,13 @@ namespace Api.Controllers
     {
         private readonly IMediator Mediator;
         private readonly UserManager<User> UserManager;
+        private readonly IWebHostEnvironment WebHostEnvironment;
 
-        public UsersController(IMediator mediator, UserManager<User> userManager)
+        public UsersController(IMediator mediator, UserManager<User> userManager, IWebHostEnvironment webHostEnvironment)
         {
             Mediator = mediator;
             UserManager = userManager;
+            WebHostEnvironment = webHostEnvironment;
         }
 
         [HttpPut]
@@ -74,6 +76,11 @@ namespace Api.Controllers
         [Authorize(Roles = Role.Administrator)]
         public async Task<IActionResult> DeleteAll()
         {
+            if (!WebHostEnvironment.IsDevelopment())
+            {
+                return NotFound();
+            }
+
             var user = await UserManager.GetUserAsync(User);
 
             if (user is null)

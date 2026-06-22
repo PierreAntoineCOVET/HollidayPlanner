@@ -8,9 +8,9 @@ namespace Infrastructure.Middleware
 {
     public class ExceptionMiddleware: IMiddleware
     {
-        private readonly ILogger Logger;
+        private readonly ILogger<ExceptionMiddleware> Logger;
 
-        public ExceptionMiddleware(ILogger logger)
+        public ExceptionMiddleware(ILogger<ExceptionMiddleware> logger)
         {
             Logger = logger;
         }

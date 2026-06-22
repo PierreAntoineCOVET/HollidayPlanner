@@ -11,8 +11,12 @@ namespace Infrastructure.Startup
     {
         public static void AddJwtConfiguration(this IServiceCollection applicationBuilder, ConfigurationManager configurationManager)
         {
+
+            var jwtOptionConfig = configurationManager.GetSection(JwtOption.Key);
+            applicationBuilder.Configure<JwtOption>(jwtOptionConfig);
+
             var jwtOption = new JwtOption();
-            configurationManager.GetSection(JwtOption.Key).Bind(jwtOption);
+            jwtOptionConfig.Bind(jwtOption);
 
             var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOption.SecurityKey));
 
